@@ -1,0 +1,64 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261117234610
+Username: ASUS-Z370-F\schub
+RunAs User: ASUS-Z370-F\schub
+Configuration Name: 
+Machine: ASUS-Z370-F (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\schub\Documents\Claude_Code\WEB és MOBIL alkalmazás fejlesztés\_Telepites\01_ALAPPROGRAMOK.ps1
+Process ID: 18496
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+==== Python 3.12 (Python.Python.3.12)
+Found Python 3.12 [Python.Python.3.12] Version 3.12.10
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+  ██████████████████████████████  25.7 MB / 25.7 MB
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+winget kilepesi kod: 0
+
+==== Ollama (Ollama.Ollama)
+Found Ollama [Ollama.Ollama] Version 0.40.16
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/ollama/ollama/releases/download/v0.40.16/OllamaSetup.exe
+  ██████████████████████████████  1.73 GB / 1.73 GB
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+winget kilepesi kod: 0
+
+==== .NET 10 SDK (Microsoft.DotNet.SDK.10)
+  ██████████████████████████████   208 MB /  208 MB
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+winget kilepesi kod: 0
+
+==== Git (Git.Git)
+[OK] Mar telepitve.
+
+==== Ellenorzes (uj ablakban a PATH frissul, ezert itt kozvetlen utvonalakat is nezunk)
+py       C:\Users\schub\AppData\Local\Programs\Python\Launcher\py.exe
+python   C:\Users\schub\AppData\Local\Programs\Python\Python312\python.exe
+ollama   C:\Users\schub\AppData\Local\Programs\Ollama\ollama.exe
+dotnet   C:\Program Files\dotnet\dotnet.exe
+git      C:\Program Files\Git\cmd\git.exe
+py -3.12: Python 3.12.10
+dotnet SDK-k: 10.0.404 [C:\Program Files\dotnet\sdk]
+ollama: ollama version is 0.40.16
+**********************
+Windows PowerShell transcript end
+End time: 20261117235330
+**********************

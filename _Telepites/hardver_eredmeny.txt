@@ -1,0 +1,20 @@
+﻿=== Datum: 2026-11-17T23:45:56
+OS: Microsoft Windows 11 Pro 10.0.26200 64 bites
+RAM_GB: 15.9
+CPU: Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz magok=6 szalak=12
+GPU: NVIDIA GeForce RTX 3060 Ti driver=32.0.16.1692
+NVIDIA-SMI: NVIDIA GeForce RTX 3060 Ti, 8192 MiB, 616.92
+LEMEZ C: szabad_GB=27.7 ossz_GB=476
+LEMEZ D: szabad_GB=1682.5 ossz_GB=2794.5
+LEMEZ G: szabad_GB=26.3 ossz_GB=102
+PARANCS python: C:\Users\schub\AppData\Local\Microsoft\WindowsApps\python.exe
+PARANCS py: nincs
+PARANCS winget: C:\Users\schub\AppData\Local\Microsoft\WindowsApps\winget.exe
+PARANCS dotnet: nincs
+PARANCS ollama: nincs
+PARANCS git: C:\Program Files\Git\cmd\git.exe
+PARANCS ffmpeg: C:\Users\schub\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe
+PARANCS node: C:\Program Files\nodejs\node.exe
+winget: v1.29.380
+PS: 5.1.26100.9818
+C_OmegaAI_letezik: False

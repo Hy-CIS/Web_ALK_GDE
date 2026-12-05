@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>W04 böngészős teszt: összehasonlító modul</title>
+  <!-- Önálló tesztoldal: közvetlenül megnyitható a böngészőben (file://), szerver nélkül. -->
+  <style>
+    body{font-family:"Segoe UI",Inter,system-ui,sans-serif;margin:32px;color:#18332a;background:#f6f8f5}
+    h1{font-size:24px;margin:0 0 6px}
+    p{margin:0 0 18px;color:#53685c;font-size:13px}
+    #summary{font-weight:800;padding:12px 14px;border-radius:10px;margin-bottom:16px;background:#fff3df}
+    #summary.ok{background:#e7f8e8;color:#157740}
+    #summary.bad{background:#fff0ee;color:#b7483e}
+    ol{padding-left:22px}
+    li{margin:6px 0;font-size:13px}
+    li.pass::marker{color:#157740}
+    li.fail{color:#b7483e;font-weight:700}
+    .detail{display:block;font-weight:400;color:#7f9383;font-size:12px}
+    #sandbox{margin-top:22px;padding:12px;border:1px dashed #cbd5ca;border-radius:10px;background:#fff;font-size:12px}
+  </style>
+  <script src="../js/vendor/diff.min.js" defer></script>
+  <script src="../js/compare-core.js" defer></script>
+  <script src="./compare-browser-checks.js" defer></script>
+</head>
+<body>
+  <h1>W04: Két megbeszélés összehasonlítása, böngészős teszt</h1>
+  <p>A tiszta logikát (js/compare-core.js) és a biztonságos DOM-megjelenítést ellenőrzi. Zöld: sikeres, piros: hibás.</p>
+  <div id="summary" role="status" aria-live="polite">A tesztek futnak...</div>
+  <ol id="results"></ol>
+  <div id="sandbox" aria-label="Megjelenítési homokozó"></div>
+</body>
+</html>

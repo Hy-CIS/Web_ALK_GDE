@@ -1,0 +1,58 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261118000836
+Username: ASUS-Z370-F\schub
+RunAs User: ASUS-Z370-F\schub
+Configuration Name: 
+Machine: ASUS-Z370-F (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\schub\Documents\Claude_Code\WEB és MOBIL alkalmazás fejlesztés\_Telepites\05_API_BEALLITAS.ps1
+Process ID: 29924
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+API masolasa: C:\OmegaAI_Csomag\MeetingNotesAPI
+[OK] Az API ugyanazt a kulcsot kapta, mint a helyi OmegaAI (a kulcsot nem irjuk ki).
+.NET forditas (elso alkalommal NuGet csomagokat tolt le)...
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\Contracts.cs(87,17): warning CS1591: Missing XML comment for publicly visib
+le type or member 'ApproveRequest.SaveSamples'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\Contracts.cs(88,37): warning CS1591: Missing XML comment for publicly visib
+le type or member 'ApproveRequest.ConsentNote'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(2,21): warning CS1591: Missing XML comment for publicly v
+isible type or member 'MeetingOptions'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(4,27): warning CS1591: Missing XML comment for publicly v
+isible type or member 'MeetingOptions.OmegaAi'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(5,16): warning CS1591: Missing XML comment for publicly v
+isible type or member 'MeetingOptions.MaxUploadMb'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(6,17): warning CS1591: Missing XML comment for publicly v
+isible type or member 'MeetingOptions.EnableSwagger'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(8,21): warning CS1591: Missing XML comment for publicly v
+isible type or member 'OmegaAiOptions'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(10,19): warning CS1591: Missing XML comment for publicly
+visible type or member 'OmegaAiOptions.BaseUrl'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(11,19): warning CS1591: Missing XML comment for publicly
+visible type or member 'OmegaAiOptions.ApiKey'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(16,19): warning CS1591: Missing XML comment for publicly
+visible type or member 'ClientOptions.Name'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Models\MeetingOptions.cs(17,19): warning CS1591: Missing XML comment for publicly
+visible type or member 'ClientOptions.OwnerId'
+    C:\OmegaAI_Csomag\MeetingNotesAPI\Program.cs(284,22): warning CS1591: Missing XML comment for publicly visible type
+or member 'Program'
+
+Build succeeded with 99 warning(s) in 10,3s
+[OK] Forditas sikeres.
+
+=== Sajat tesztfelhasznalo letrehozasa
+Adj meg egy e-mail cimet es egy jelszot (min. 10 karakter, kis- es nagybetu, szam, specialis jel).
+Ezzel fogsz a weboldalon bejelentkezni. A jelszot jegyezd fel magadnak.
+
+[HIBA] Felhasznalo letrehozasa sikertelen: 1
+**********************
+Windows PowerShell transcript end
+End time: 20261118001115
+**********************

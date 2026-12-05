@@ -1,0 +1,40 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261117235600
+Username: ASUS-Z370-F\schub
+RunAs User: ASUS-Z370-F\schub
+Configuration Name: 
+Machine: ASUS-Z370-F (Microsoft Windows NT 10.0.26200.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\schub\Documents\Claude_Code\WEB és MOBIL alkalmazás fejlesztés\_Telepites\02_QWEN_MODELL.ps1
+Process ID: 15808
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+OLLAMA_MODELS = D:\OmegaAI_Data\ollama
+Az Ollama ujrainditasa, hogy az uj modellhelyet hasznalja...
+PS>TerminatingError(Invoke-RestMethod): "The operation has timed out."
+Ollama elerheto: True
+qwen3:8b letoltese (kb. 5 GB, eltarthat egy ideig)...
+pulling manifest
+pulling a3de86cd1c13: 100% ▕██████████████████████████████████████████████████████████▏ 5.2 GB
+pulling 05a61d37b084: 100% ▕██████████████████████████████████████████████████████████▏  487 B
+verifying sha256 digest
+writing manifest
+success
+pull kilepesi kod: 0
+NAME        ID              SIZE      MODIFIED
+qwen3:8b    500a1f067a9f    5.2 GB    Less than a second ago
+Rovid proba:
+Valasz: Magyarország fővárosa Budapest.
+C: szabad 18,0 GB
+D: szabad 1 682,5 GB
+**********************
+Windows PowerShell transcript end
+End time: 20261117235941
+**********************

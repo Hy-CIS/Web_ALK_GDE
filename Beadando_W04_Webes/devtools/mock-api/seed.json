@@ -1,0 +1,686 @@
+{
+  "_comment": "Fejlesztői teszt-API (mock) mintaadatai. NEM valódi AI-kimenet. Csak fejlesztéshez és automatikus tesztekhez. Időformátumok a valódi szerződés szerint: started_at naiv helyi idő (datetime-local), created_at_utc Python isoformat +00:00 eltolással, list_time a GET /api/meetings 'time' mezője (C# CreatedAtUtc: naiv UTC, 7 tizedesjegy).",
+  "users": [
+    {
+      "id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "email": "teszt.a@example.com",
+      "password": "Teszt1234!",
+      "fullName": "Teszt Anna",
+      "emailConfirmed": true
+    },
+    {
+      "id": "8d2e4f6a-1b3c-4d5e-8f7a-9b0c1d2e3f40",
+      "email": "teszt.b@example.com",
+      "password": "Teszt1234!",
+      "fullName": "Teszt Béla",
+      "emailConfirmed": true
+    }
+  ],
+  "meetings": [
+    {
+      "id": "7894f5b751eb78dc3e44390cc2eebb24",
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "title": "Projektindító megbeszélés",
+      "started_at": "2026-11-03T09:00",
+      "created_at_utc": "2026-11-03T09:41:12.247514+00:00",
+      "list_time": "2026-11-03T09:41:12.6644754",
+      "status": {
+        "id": "7894f5b751eb78dc3e44390cc2eebb24",
+        "status": "completed",
+        "stage": "completed",
+        "progress": 100,
+        "stage_percent": 100,
+        "stage_detail": "Qwen összesítő elkészült",
+        "message": "Feldolgozás kész",
+        "audio_name": "audio.mp3",
+        "bytes": 1184512,
+        "title": "Projektindító megbeszélés",
+        "started_at": "2026-11-03T09:00",
+        "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+        "created_at_utc": "2026-11-03T09:41:12.247514+00:00",
+        "original_filename": "projektindito_2026-11-03.mp3",
+        "diarization_requested": true,
+        "summary_requested": true,
+        "job_mode": "audio",
+        "summary_resume_available": false,
+        "has_transcript": true,
+        "has_summary": true,
+        "completed_seconds": 59,
+        "total_seconds": 59,
+        "chunks_completed": 2,
+        "chunks_total": 2,
+        "stage_units_completed": 4,
+        "stage_units_total": 4,
+        "device": "cuda",
+        "elapsed_sec": 412,
+        "speaker_turns": 10,
+        "summary_steps_completed": 4,
+        "summary_steps_total": 4,
+        "summary_generated_chars": 1498,
+        "waiting_for_model": false,
+        "started_processing_utc": "2026-11-03T09:41:16.502140+00:00",
+        "last_progress_utc": "2026-11-03T09:48:08.162500+00:00",
+        "finished_at_utc": "2026-11-03T09:48:08.094476+00:00"
+      },
+      "transcript": "[00:00] SPEAKER_00: Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a projektindító megbeszélésre.\n[00:06] SPEAKER_00: A mai cél, hogy egyeztessük a MeetingNotes webes felületének első kiadását.\n[00:12] SPEAKER_01: Rendben, én a backend oldalról tudok beszámolni: az API már fogadja a hangfájlokat.\n[00:19] SPEAKER_00: Szuper. A határidő november huszonnyolcadika, ehhez tartanunk kell a heti ütemet.\n[00:26] SPEAKER_01: A tesztkörnyezetet csütörtökig előkészítem, és megírom a telepítési leírást.\n[00:32] SPEAKER_00: A felhasználói felület magyar nyelvű lesz, és mobilon is működnie kell.\n[00:38] SPEAKER_01: Az összesítő generálása még lassú, ezt a következő héten optimalizálom.\n[00:44] SPEAKER_00: Jó, akkor a következő megbeszélés jövő hétfőn tíz órakor lesz.\n[00:49] SPEAKER_01: Rendben, addig összegyűjtöm a nyitott kérdéseket.\n[00:53] SPEAKER_00: Köszönöm mindenkinek, ezzel befejeztük.\n",
+      "summary": "**MEGBESZÉLÉS ÖSSZEFOGLALÓ**\nProjektindító megbeszélés\n2026. november 3. 09:00\n\n**ÖSSZEFOGLALÓ**\nA csapat egyeztette a MeetingNotes webes felületének első kiadását. A backend már fogadja a hangfájlokat, a határidő november 28. A tesztkörnyezet csütörtökig elkészül, az összesítő generálását a következő héten optimalizálják.\n\n**RÉSZTVEVŐK / EMLÍTETT SZEMÉLYEK**\n- SPEAKER_00: a megbeszélés vezetője, projektfelelős\n- SPEAKER_01: backend fejlesztő\n\n**FŐ TÉMÁK**\n1. Az első webes kiadás tartalma és ütemezése\n2. A backend API állapota (hangfájlok fogadása)\n3. Tesztkörnyezet és telepítési leírás\n4. Magyar nyelvű, mobilon is használható felület\n5. Az összesítő generálásának sebessége\n\n**MEGHOZOTT DÖNTÉSEK**\n- Az első kiadás határideje november 28.\n- A felület magyar nyelvű lesz, mobilon is működnie kell.\n- A következő megbeszélés jövő hétfőn 10:00-kor lesz.\n\n**FELADATLISTA**\n| # | Feladat | Felelős | Határidő |\n|---|---|---|---|\n| 1 | Tesztkörnyezet előkészítése | SPEAKER_01 | csütörtök |\n| 2 | Telepítési leírás megírása | SPEAKER_01 | csütörtök |\n| 3 | Összesítő generálásának optimalizálása | SPEAKER_01 | következő hét |\n| 4 | Nyitott kérdések összegyűjtése | SPEAKER_01 | jövő hétfő |\n\n**NYITOTT KÉRDÉSEK**\n- Mennyi idő alatt készüljön el egy átlagos megbeszélés összesítője?\n\n**KOCKÁZATOK / FIGYELMEZTETÉSEK**\n- A lassú összesítő-generálás veszélyeztetheti a heti ütemet.\n\n**KÖVETKEZŐ LÉPÉSEK**\n- ☐ 1. Tesztkörnyezet átadása csütörtökön\n- ☐ 2. Következő egyeztetés jövő hétfőn 10:00-kor\n",
+      "segments": [
+        {
+          "start": 0.48,
+          "end": 5.68,
+          "speaker_id": "SPEAKER_00",
+          "text": "Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a projektindító megbeszélésre."
+        },
+        {
+          "start": 6.3,
+          "end": 12.1,
+          "speaker_id": "SPEAKER_00",
+          "text": "A mai cél, hogy egyeztessük a MeetingNotes webes felületének első kiadását."
+        },
+        {
+          "start": 12.72,
+          "end": 19.12,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, én a backend oldalról tudok beszámolni: az API már fogadja a hangfájlokat."
+        },
+        {
+          "start": 19.74,
+          "end": 25.84,
+          "speaker_id": "SPEAKER_00",
+          "text": "Szuper. A határidő november huszonnyolcadika, ehhez tartanunk kell a heti ütemet."
+        },
+        {
+          "start": 26.46,
+          "end": 32.06,
+          "speaker_id": "SPEAKER_01",
+          "text": "A tesztkörnyezetet csütörtökig előkészítem, és megírom a telepítési leírást."
+        },
+        {
+          "start": 32.68,
+          "end": 37.68,
+          "speaker_id": "SPEAKER_00",
+          "text": "A felhasználói felület magyar nyelvű lesz, és mobilon is működnie kell."
+        },
+        {
+          "start": 38.3,
+          "end": 43.6,
+          "speaker_id": "SPEAKER_01",
+          "text": "Az összesítő generálása még lassú, ezt a következő héten optimalizálom."
+        },
+        {
+          "start": 44.22,
+          "end": 48.42,
+          "speaker_id": "SPEAKER_00",
+          "text": "Jó, akkor a következő megbeszélés jövő hétfőn tíz órakor lesz."
+        },
+        {
+          "start": 49.04,
+          "end": 52.44,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, addig összegyűjtöm a nyitott kérdéseket."
+        },
+        {
+          "start": 53.06,
+          "end": 55.96,
+          "speaker_id": "SPEAKER_00",
+          "text": "Köszönöm mindenkinek, ezzel befejeztük."
+        }
+      ],
+      "speaker_names": {}
+    },
+    {
+      "id": "732b537c7a6d46054840de1708db844a",
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "title": "Projektindító megbeszélés (ismételt feltöltés)",
+      "started_at": "2026-11-03T09:00",
+      "created_at_utc": "2026-11-04T08:15:40.069746+00:00",
+      "list_time": "2026-11-04T08:15:40.9217433",
+      "status": {
+        "id": "732b537c7a6d46054840de1708db844a",
+        "status": "completed",
+        "stage": "completed",
+        "progress": 100,
+        "stage_percent": 100,
+        "stage_detail": "Qwen összesítő elkészült",
+        "message": "Feldolgozás kész",
+        "audio_name": "audio.mp3",
+        "bytes": 1184512,
+        "title": "Projektindító megbeszélés (ismételt feltöltés)",
+        "started_at": "2026-11-03T09:00",
+        "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+        "created_at_utc": "2026-11-04T08:15:40.069746+00:00",
+        "original_filename": "projektindito_2026-11-03_masolat.mp3",
+        "diarization_requested": true,
+        "summary_requested": true,
+        "job_mode": "audio",
+        "summary_resume_available": false,
+        "has_transcript": true,
+        "has_summary": true,
+        "completed_seconds": 59,
+        "total_seconds": 59,
+        "chunks_completed": 2,
+        "chunks_total": 2,
+        "stage_units_completed": 4,
+        "stage_units_total": 4,
+        "device": "cuda",
+        "elapsed_sec": 398,
+        "speaker_turns": 10,
+        "summary_steps_completed": 4,
+        "summary_steps_total": 4,
+        "summary_generated_chars": 1498,
+        "waiting_for_model": false,
+        "started_processing_utc": "2026-11-04T08:15:44.962545+00:00",
+        "last_progress_utc": "2026-11-04T08:22:22.303432+00:00",
+        "finished_at_utc": "2026-11-04T08:22:22.839335+00:00"
+      },
+      "transcript": "[00:00] SPEAKER_00: Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a projektindító megbeszélésre.\n[00:06] SPEAKER_00: A mai cél, hogy egyeztessük a MeetingNotes webes felületének első kiadását.\n[00:12] SPEAKER_01: Rendben, én a backend oldalról tudok beszámolni: az API már fogadja a hangfájlokat.\n[00:19] SPEAKER_00: Szuper. A határidő november huszonnyolcadika, ehhez tartanunk kell a heti ütemet.\n[00:26] SPEAKER_01: A tesztkörnyezetet csütörtökig előkészítem, és megírom a telepítési leírást.\n[00:32] SPEAKER_00: A felhasználói felület magyar nyelvű lesz, és mobilon is működnie kell.\n[00:38] SPEAKER_01: Az összesítő generálása még lassú, ezt a következő héten optimalizálom.\n[00:44] SPEAKER_00: Jó, akkor a következő megbeszélés jövő hétfőn tíz órakor lesz.\n[00:49] SPEAKER_01: Rendben, addig összegyűjtöm a nyitott kérdéseket.\n[00:53] SPEAKER_00: Köszönöm mindenkinek, ezzel befejeztük.\n",
+      "summary": "**MEGBESZÉLÉS ÖSSZEFOGLALÓ**\nProjektindító megbeszélés\n2026. november 3. 09:00\n\n**ÖSSZEFOGLALÓ**\nA csapat egyeztette a MeetingNotes webes felületének első kiadását. A backend már fogadja a hangfájlokat, a határidő november 28. A tesztkörnyezet csütörtökig elkészül, az összesítő generálását a következő héten optimalizálják.\n\n**RÉSZTVEVŐK / EMLÍTETT SZEMÉLYEK**\n- SPEAKER_00: a megbeszélés vezetője, projektfelelős\n- SPEAKER_01: backend fejlesztő\n\n**FŐ TÉMÁK**\n1. Az első webes kiadás tartalma és ütemezése\n2. A backend API állapota (hangfájlok fogadása)\n3. Tesztkörnyezet és telepítési leírás\n4. Magyar nyelvű, mobilon is használható felület\n5. Az összesítő generálásának sebessége\n\n**MEGHOZOTT DÖNTÉSEK**\n- Az első kiadás határideje november 28.\n- A felület magyar nyelvű lesz, mobilon is működnie kell.\n- A következő megbeszélés jövő hétfőn 10:00-kor lesz.\n\n**FELADATLISTA**\n| # | Feladat | Felelős | Határidő |\n|---|---|---|---|\n| 1 | Tesztkörnyezet előkészítése | SPEAKER_01 | csütörtök |\n| 2 | Telepítési leírás megírása | SPEAKER_01 | csütörtök |\n| 3 | Összesítő generálásának optimalizálása | SPEAKER_01 | következő hét |\n| 4 | Nyitott kérdések összegyűjtése | SPEAKER_01 | jövő hétfő |\n\n**NYITOTT KÉRDÉSEK**\n- Mennyi idő alatt készüljön el egy átlagos megbeszélés összesítője?\n\n**KOCKÁZATOK / FIGYELMEZTETÉSEK**\n- A lassú összesítő-generálás veszélyeztetheti a heti ütemet.\n\n**KÖVETKEZŐ LÉPÉSEK**\n- ☐ 1. Tesztkörnyezet átadása csütörtökön\n- ☐ 2. Következő egyeztetés jövő hétfőn 10:00-kor\n",
+      "segments": [
+        {
+          "start": 0.48,
+          "end": 5.68,
+          "speaker_id": "SPEAKER_00",
+          "text": "Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a projektindító megbeszélésre."
+        },
+        {
+          "start": 6.3,
+          "end": 12.1,
+          "speaker_id": "SPEAKER_00",
+          "text": "A mai cél, hogy egyeztessük a MeetingNotes webes felületének első kiadását."
+        },
+        {
+          "start": 12.72,
+          "end": 19.12,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, én a backend oldalról tudok beszámolni: az API már fogadja a hangfájlokat."
+        },
+        {
+          "start": 19.74,
+          "end": 25.84,
+          "speaker_id": "SPEAKER_00",
+          "text": "Szuper. A határidő november huszonnyolcadika, ehhez tartanunk kell a heti ütemet."
+        },
+        {
+          "start": 26.46,
+          "end": 32.06,
+          "speaker_id": "SPEAKER_01",
+          "text": "A tesztkörnyezetet csütörtökig előkészítem, és megírom a telepítési leírást."
+        },
+        {
+          "start": 32.68,
+          "end": 37.68,
+          "speaker_id": "SPEAKER_00",
+          "text": "A felhasználói felület magyar nyelvű lesz, és mobilon is működnie kell."
+        },
+        {
+          "start": 38.3,
+          "end": 43.6,
+          "speaker_id": "SPEAKER_01",
+          "text": "Az összesítő generálása még lassú, ezt a következő héten optimalizálom."
+        },
+        {
+          "start": 44.22,
+          "end": 48.42,
+          "speaker_id": "SPEAKER_00",
+          "text": "Jó, akkor a következő megbeszélés jövő hétfőn tíz órakor lesz."
+        },
+        {
+          "start": 49.04,
+          "end": 52.44,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, addig összegyűjtöm a nyitott kérdéseket."
+        },
+        {
+          "start": 53.06,
+          "end": 55.96,
+          "speaker_id": "SPEAKER_00",
+          "text": "Köszönöm mindenkinek, ezzel befejeztük."
+        }
+      ],
+      "speaker_names": {}
+    },
+    {
+      "id": "93e8176b26e6dfb06058efd8ed04dec3",
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "title": "Heti státuszegyeztetés",
+      "started_at": "2026-11-10T10:00",
+      "created_at_utc": "2026-11-10T10:38:05.802331+00:00",
+      "list_time": "2026-11-10T10:38:06.8729844",
+      "status": {
+        "id": "93e8176b26e6dfb06058efd8ed04dec3",
+        "status": "completed",
+        "stage": "completed",
+        "progress": 100,
+        "stage_percent": 100,
+        "stage_detail": "Qwen összesítő elkészült",
+        "message": "Feldolgozás kész",
+        "audio_name": "audio.m4a",
+        "bytes": 1296384,
+        "title": "Heti státuszegyeztetés",
+        "started_at": "2026-11-10T10:00",
+        "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+        "created_at_utc": "2026-11-10T10:38:05.802331+00:00",
+        "original_filename": "heti_statusz_2026-11-10.m4a",
+        "diarization_requested": true,
+        "summary_requested": true,
+        "job_mode": "audio",
+        "summary_resume_available": false,
+        "has_transcript": true,
+        "has_summary": true,
+        "completed_seconds": 65,
+        "total_seconds": 65,
+        "chunks_completed": 3,
+        "chunks_total": 3,
+        "stage_units_completed": 4,
+        "stage_units_total": 4,
+        "device": "cuda",
+        "elapsed_sec": 455,
+        "speaker_turns": 11,
+        "summary_steps_completed": 4,
+        "summary_steps_total": 4,
+        "summary_generated_chars": 1460,
+        "waiting_for_model": false,
+        "started_processing_utc": "2026-11-10T10:38:09.562749+00:00",
+        "last_progress_utc": "2026-11-10T10:45:44.377744+00:00",
+        "finished_at_utc": "2026-11-10T10:45:44.290122+00:00"
+      },
+      "transcript": "[00:00] SPEAKER_00: Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a heti státuszegyeztetésre.\n[00:06] SPEAKER_00: A mai cél, hogy áttekintsük a MeetingNotes webes felületének első kiadását.\n[00:12] SPEAKER_01: Rendben, én a backend oldalról tudok beszámolni: az API már fogadja a hangfájlokat.\n[00:19] SPEAKER_00: Szuper. A határidő továbbra is november huszonnyolcadika, ehhez tartanunk kell a heti ütemet.\n[00:26] SPEAKER_01: A tesztkörnyezet elkészült, a telepítési leírást pedig feltöltöttem a közös mappába.\n[00:33] SPEAKER_02: Egy kérdésem lenne: a felhasználói felület mikor lesz kipróbálható mobilon?\n[00:38] SPEAKER_00: Az első mobilos változat péntekre készül el, a tesztelők hétfőn kapják meg.\n[00:44] SPEAKER_01: Az összesítő generálása még lassú, ezt a következő héten optimalizálom.\n[00:50] SPEAKER_02: Rendben, addig kipróbálom az űrlapokat és a hibaüzeneteket.\n[00:54] SPEAKER_00: Jó, akkor a következő megbeszélés jövő hétfőn tíz órakor lesz.\n[00:59] SPEAKER_00: Köszönöm mindenkinek, ezzel befejeztük.\n",
+      "summary": "**MEGBESZÉLÉS ÖSSZEFOGLALÓ**\nHeti státuszegyeztetés\n2026. november 10. 10:00\n\n**ÖSSZEFOGLALÓ**\nA csapat áttekintette a MeetingNotes webes felületének első kiadását. A backend fogadja a hangfájlokat, a határidő továbbra is november 28. A tesztkörnyezet elkészült, az első mobilos változat péntekre készül el.\n\n**RÉSZTVEVŐK / EMLÍTETT SZEMÉLYEK**\n- SPEAKER_00: a megbeszélés vezetője, projektfelelős\n- SPEAKER_01: backend fejlesztő\n- SPEAKER_02: tesztelő\n\n**FŐ TÉMÁK**\n1. Az első webes kiadás állapota\n2. A backend API állapota (hangfájlok fogadása)\n3. Elkészült tesztkörnyezet és telepítési leírás\n4. Mobilos változat ütemezése\n5. Az összesítő generálásának sebessége\n\n**MEGHOZOTT DÖNTÉSEK**\n- Az első kiadás határideje változatlanul november 28.\n- Az első mobilos változat péntekre elkészül, a tesztelők hétfőn kapják meg.\n- A következő megbeszélés jövő hétfőn 10:00-kor lesz.\n\n**FELADATLISTA**\n| # | Feladat | Felelős | Határidő |\n|---|---|---|---|\n| 1 | Mobilos változat elkészítése | SPEAKER_00 | péntek |\n| 2 | Összesítő generálásának optimalizálása | SPEAKER_01 | következő hét |\n| 3 | Űrlapok és hibaüzenetek kipróbálása | SPEAKER_02 | jövő hétfő |\n\n**NYITOTT KÉRDÉSEK**\n- Mely mobil böngészőkön kell tesztelni az első változatot?\n\n**KOCKÁZATOK / FIGYELMEZTETÉSEK**\n- A lassú összesítő-generálás továbbra is veszélyeztetheti a heti ütemet.\n\n**KÖVETKEZŐ LÉPÉSEK**\n- ☐ 1. Mobilos változat átadása pénteken\n- ☐ 2. Következő egyeztetés jövő hétfőn 10:00-kor\n",
+      "segments": [
+        {
+          "start": 0.48,
+          "end": 5.48,
+          "speaker_id": "SPEAKER_00",
+          "text": "Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a heti státuszegyeztetésre."
+        },
+        {
+          "start": 6.1,
+          "end": 11.8,
+          "speaker_id": "SPEAKER_00",
+          "text": "A mai cél, hogy áttekintsük a MeetingNotes webes felületének első kiadását."
+        },
+        {
+          "start": 12.42,
+          "end": 18.82,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, én a backend oldalról tudok beszámolni: az API már fogadja a hangfájlokat."
+        },
+        {
+          "start": 19.44,
+          "end": 26.04,
+          "speaker_id": "SPEAKER_00",
+          "text": "Szuper. A határidő továbbra is november huszonnyolcadika, ehhez tartanunk kell a heti ütemet."
+        },
+        {
+          "start": 26.66,
+          "end": 32.56,
+          "speaker_id": "SPEAKER_01",
+          "text": "A tesztkörnyezet elkészült, a telepítési leírást pedig feltöltöttem a közös mappába."
+        },
+        {
+          "start": 33.18,
+          "end": 37.98,
+          "speaker_id": "SPEAKER_02",
+          "text": "Egy kérdésem lenne: a felhasználói felület mikor lesz kipróbálható mobilon?"
+        },
+        {
+          "start": 38.6,
+          "end": 43.7,
+          "speaker_id": "SPEAKER_00",
+          "text": "Az első mobilos változat péntekre készül el, a tesztelők hétfőn kapják meg."
+        },
+        {
+          "start": 44.32,
+          "end": 49.62,
+          "speaker_id": "SPEAKER_01",
+          "text": "Az összesítő generálása még lassú, ezt a következő héten optimalizálom."
+        },
+        {
+          "start": 50.24,
+          "end": 54.24,
+          "speaker_id": "SPEAKER_02",
+          "text": "Rendben, addig kipróbálom az űrlapokat és a hibaüzeneteket."
+        },
+        {
+          "start": 54.86,
+          "end": 59.06,
+          "speaker_id": "SPEAKER_00",
+          "text": "Jó, akkor a következő megbeszélés jövő hétfőn tíz órakor lesz."
+        },
+        {
+          "start": 59.68,
+          "end": 62.58,
+          "speaker_id": "SPEAKER_00",
+          "text": "Köszönöm mindenkinek, ezzel befejeztük."
+        }
+      ],
+      "speaker_names": {}
+    },
+    {
+      "id": "05c3dd49212195aa638c848661548846",
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "title": "Biztonsági teszt <img src=x onerror=alert(1)>",
+      "started_at": "2026-11-12T14:30",
+      "created_at_utc": "2026-11-12T14:02:51.817622+00:00",
+      "list_time": "2026-11-12T14:02:52.1781460",
+      "status": {
+        "id": "05c3dd49212195aa638c848661548846",
+        "status": "completed",
+        "stage": "completed",
+        "progress": 100,
+        "stage_percent": 100,
+        "stage_detail": "Qwen összesítő elkészült",
+        "message": "Feldolgozás kész",
+        "audio_name": "audio.wav",
+        "bytes": 2621484,
+        "title": "Biztonsági teszt <img src=x onerror=alert(1)>",
+        "started_at": "2026-11-12T14:30",
+        "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+        "created_at_utc": "2026-11-12T14:02:51.817622+00:00",
+        "original_filename": "biztonsagi_teszt.wav",
+        "diarization_requested": true,
+        "summary_requested": true,
+        "job_mode": "audio",
+        "summary_resume_available": false,
+        "has_transcript": true,
+        "has_summary": true,
+        "completed_seconds": 44,
+        "total_seconds": 44,
+        "chunks_completed": 2,
+        "chunks_total": 2,
+        "stage_units_completed": 4,
+        "stage_units_total": 4,
+        "device": "cuda",
+        "elapsed_sec": 233,
+        "speaker_turns": 8,
+        "summary_steps_completed": 4,
+        "summary_steps_total": 4,
+        "summary_generated_chars": 937,
+        "waiting_for_model": false,
+        "started_processing_utc": "2026-11-12T14:02:55.274432+00:00",
+        "last_progress_utc": "2026-11-12T14:06:48.224815+00:00",
+        "finished_at_utc": "2026-11-12T14:06:48.988764+00:00"
+      },
+      "transcript": "[00:00] SPEAKER_00: Ma a beviteli mezők biztonságát teszteljük, ezért szó szerint felolvasok néhány veszélyes mintát.\n[00:07] SPEAKER_01: Rendben, kezdjük az elsővel.\n[00:10] SPEAKER_00: Az első minta így szól: <img src=x onerror=alert(1)>\n[00:15] SPEAKER_01: A második minta pedig: <script>alert('XSS')</script>\n[00:20] SPEAKER_00: A harmadik egy ártalmatlan formázás: <b>vastag</b> szöveg, ami nem lehet félkövér.\n[00:26] SPEAKER_01: Idézőjelek és jelek is legyenek benne: \"dupla\", 'szimpla', & és > és < jelek.\n[00:32] SPEAKER_00: Ha bármelyik minta végrehajtódik vagy formázva jelenik meg, az hiba.\n[00:37] SPEAKER_01: Értem, a teszt végén mindent szövegként kell látnunk.\n",
+      "summary": "**MEGBESZÉLÉS ÖSSZEFOGLALÓ**\nBiztonsági teszt\n2026. november 12. 14:30\n\n**ÖSSZEFOGLALÓ**\nA résztvevők szó szerint felolvastak HTML- és szkriptszerű mintákat, például <img src=x onerror=alert(1)> és <script>alert('XSS')</script>, valamint a <b>vastag</b> formázást. Ezeknek mindenhol egyszerű szövegként kell megjelenniük.\n\n**RÉSZTVEVŐK / EMLÍTETT SZEMÉLYEK**\n- SPEAKER_00: tesztvezető\n- SPEAKER_01: fejlesztő\n\n**FŐ TÉMÁK**\n1. Beviteli mezők és megjelenítés biztonsága\n2. Speciális karakterek: \"dupla\", 'szimpla', & és > és < jelek\n\n**MEGHOZOTT DÖNTÉSEK**\n- Minden felolvasott mintának szövegként kell megjelennie.\n\n**FELADATLISTA**\n- ☐ 1. Az átirat és az összesítő ellenőrzése: <script>alert('XSS')</script> nem futhat le\n\n**NYITOTT KÉRDÉSEK**\n- Nincs.\n\n**KOCKÁZATOK / FIGYELMEZTETÉSEK**\n- Ha a <img src=x onerror=alert(1)> minta végrehajtódik, az XSS-sebezhetőség.\n\n**KÖVETKEZŐ LÉPÉSEK**\n- ☐ 2. Ismételt ellenőrzés az új képernyőkön is\n",
+      "segments": [
+        {
+          "start": 0.48,
+          "end": 6.68,
+          "speaker_id": "SPEAKER_00",
+          "text": "Ma a beviteli mezők biztonságát teszteljük, ezért szó szerint felolvasok néhány veszélyes mintát."
+        },
+        {
+          "start": 7.3,
+          "end": 9.4,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, kezdjük az elsővel."
+        },
+        {
+          "start": 10.02,
+          "end": 15.02,
+          "speaker_id": "SPEAKER_00",
+          "text": "Az első minta így szól: <img src=x onerror=alert(1)>"
+        },
+        {
+          "start": 15.64,
+          "end": 20.24,
+          "speaker_id": "SPEAKER_01",
+          "text": "A második minta pedig: <script>alert('XSS')</script>"
+        },
+        {
+          "start": 20.86,
+          "end": 26.26,
+          "speaker_id": "SPEAKER_00",
+          "text": "A harmadik egy ártalmatlan formázás: <b>vastag</b> szöveg, ami nem lehet félkövér."
+        },
+        {
+          "start": 26.88,
+          "end": 31.98,
+          "speaker_id": "SPEAKER_01",
+          "text": "Idézőjelek és jelek is legyenek benne: \"dupla\", 'szimpla', & és > és < jelek."
+        },
+        {
+          "start": 32.6,
+          "end": 36.9,
+          "speaker_id": "SPEAKER_00",
+          "text": "Ha bármelyik minta végrehajtódik vagy formázva jelenik meg, az hiba."
+        },
+        {
+          "start": 37.52,
+          "end": 41.02,
+          "speaker_id": "SPEAKER_01",
+          "text": "Értem, a teszt végén mindent szövegként kell látnunk."
+        }
+      ],
+      "speaker_names": {}
+    },
+    {
+      "id": "427501c3199c667e12718fb25b8d5fa2",
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "title": "Feldolgozás alatt",
+      "started_at": "2026-11-16T15:00",
+      "created_at_utc": "2026-11-16T14:20:33.972528+00:00",
+      "list_time": "2026-11-16T14:20:34.4366340",
+      "status": {
+        "id": "427501c3199c667e12718fb25b8d5fa2",
+        "status": "running",
+        "stage": "whisper",
+        "progress": 34,
+        "stage_percent": 42.5,
+        "stage_detail": "Whisper átirat: 3/7 szakasz",
+        "message": "Whisper átirat: 3/7 szakasz",
+        "audio_name": "audio.mp3",
+        "bytes": 28311552,
+        "title": "Feldolgozás alatt",
+        "started_at": "2026-11-16T15:00",
+        "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+        "created_at_utc": "2026-11-16T14:20:33.972528+00:00",
+        "original_filename": "osszevont_ules_2026-11-16.mp3",
+        "diarization_requested": true,
+        "summary_requested": true,
+        "job_mode": "audio",
+        "summary_resume_available": false,
+        "has_transcript": false,
+        "has_summary": false,
+        "completed_seconds": 765,
+        "total_seconds": 1800,
+        "chunks_completed": 3,
+        "chunks_total": 7,
+        "stage_units_completed": null,
+        "stage_units_total": null,
+        "device": "cuda",
+        "elapsed_sec": 318,
+        "waiting_for_model": false,
+        "started_processing_utc": "2026-11-16T14:20:37.839330+00:00",
+        "last_progress_utc": "2026-11-16T14:25:55.284948+00:00",
+        "finished_at_utc": null
+      },
+      "transcript": null,
+      "summary": null,
+      "segments": null,
+      "speaker_names": {}
+    },
+    {
+      "id": "6dc72106235230e78b915da079a8fecb",
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "title": "Hibás feldolgozás",
+      "started_at": "2026-11-14T11:00",
+      "created_at_utc": "2026-11-14T10:05:47.202831+00:00",
+      "list_time": "2026-11-14T10:05:47.4859364",
+      "status": {
+        "id": "6dc72106235230e78b915da079a8fecb",
+        "status": "failed",
+        "stage": "failed",
+        "progress": 8,
+        "stage_percent": null,
+        "stage_detail": "Hang előkészítése",
+        "message": "RuntimeError: Az FFmpeg nem tudta dekódolni a hangfájlt (sérült vagy csonka MP3, kilépési kód: 1).",
+        "audio_name": "audio.mp3",
+        "bytes": 73728,
+        "title": "Hibás feldolgozás",
+        "started_at": "2026-11-14T11:00",
+        "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+        "created_at_utc": "2026-11-14T10:05:47.202831+00:00",
+        "original_filename": "serult_felvetel.mp3",
+        "diarization_requested": true,
+        "summary_requested": true,
+        "job_mode": "audio",
+        "summary_resume_available": false,
+        "has_transcript": false,
+        "has_summary": false,
+        "completed_seconds": 0,
+        "total_seconds": null,
+        "chunks_completed": 0,
+        "chunks_total": null,
+        "stage_units_completed": null,
+        "stage_units_total": null,
+        "device": null,
+        "elapsed_sec": 3,
+        "waiting_for_model": false,
+        "started_processing_utc": "2026-11-14T10:05:50.657431+00:00",
+        "last_progress_utc": "2026-11-14T10:05:52.909452+00:00",
+        "finished_at_utc": "2026-11-14T10:05:53.767447+00:00"
+      },
+      "transcript": null,
+      "summary": null,
+      "segments": null,
+      "speaker_names": {}
+    },
+    {
+      "id": "c990c931d9d20e760c18a40262facd5b",
+      "owner_id": "8d2e4f6a-1b3c-4d5e-8f7a-9b0c1d2e3f40",
+      "title": "Béla saját megbeszélése",
+      "started_at": "2026-11-05T13:00",
+      "created_at_utc": "2026-11-05T12:30:19.896163+00:00",
+      "list_time": "2026-11-05T12:30:20.6247719",
+      "status": {
+        "id": "c990c931d9d20e760c18a40262facd5b",
+        "status": "completed",
+        "stage": "completed",
+        "progress": 100,
+        "stage_percent": 100,
+        "stage_detail": "Qwen összesítő elkészült",
+        "message": "Feldolgozás kész",
+        "audio_name": "audio.mp3",
+        "bytes": 512000,
+        "title": "Béla saját megbeszélése",
+        "started_at": "2026-11-05T13:00",
+        "owner_id": "8d2e4f6a-1b3c-4d5e-8f7a-9b0c1d2e3f40",
+        "created_at_utc": "2026-11-05T12:30:19.896163+00:00",
+        "original_filename": "bela_beszerzes.mp3",
+        "diarization_requested": true,
+        "summary_requested": true,
+        "job_mode": "audio",
+        "summary_resume_available": false,
+        "has_transcript": true,
+        "has_summary": true,
+        "completed_seconds": 28,
+        "total_seconds": 28,
+        "chunks_completed": 1,
+        "chunks_total": 1,
+        "stage_units_completed": 4,
+        "stage_units_total": 4,
+        "device": "cuda",
+        "elapsed_sec": 190,
+        "speaker_turns": 6,
+        "summary_steps_completed": 4,
+        "summary_steps_total": 4,
+        "summary_generated_chars": 369,
+        "waiting_for_model": false,
+        "started_processing_utc": "2026-11-05T12:30:23.090930+00:00",
+        "last_progress_utc": "2026-11-05T12:33:33.885825+00:00",
+        "finished_at_utc": "2026-11-05T12:33:33.635281+00:00"
+      },
+      "transcript": "[00:00] SPEAKER_00: Ez Béla saját megbeszélése, más felhasználó nem láthatja.\n[00:05] SPEAKER_01: Rendben, akkor átnézzük a beszerzési listát.\n[00:09] SPEAKER_00: A laptopokat jövő héten rendeljük meg, a monitorokat decemberben.\n[00:15] SPEAKER_01: A költségkeretet péntekig jóváhagyatom.\n[00:18] SPEAKER_00: Ez bizalmas információ, csak a mi csapatunk láthatja.\n[00:23] SPEAKER_01: Rendben, köszönöm.\n",
+      "summary": "**MEGBESZÉLÉS ÖSSZEFOGLALÓ**\nBéla saját megbeszélése\n2026. november 5. 13:00\n\n**ÖSSZEFOGLALÓ**\nBeszerzési lista átnézése: a laptopok jövő héten, a monitorok decemberben kerülnek megrendelésre. Bizalmas, csak Béla csapata láthatja.\n\n**MEGHOZOTT DÖNTÉSEK**\n- A laptopokat jövő héten rendelik meg.\n\n**FELADATLISTA**\n- ☐ 1. Költségkeret jóváhagyatása péntekig (SPEAKER_01)\n",
+      "segments": [
+        {
+          "start": 0.48,
+          "end": 4.88,
+          "speaker_id": "SPEAKER_00",
+          "text": "Ez Béla saját megbeszélése, más felhasználó nem láthatja."
+        },
+        {
+          "start": 5.5,
+          "end": 9.1,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, akkor átnézzük a beszerzési listát."
+        },
+        {
+          "start": 9.72,
+          "end": 14.62,
+          "speaker_id": "SPEAKER_00",
+          "text": "A laptopokat jövő héten rendeljük meg, a monitorokat decemberben."
+        },
+        {
+          "start": 15.24,
+          "end": 18.34,
+          "speaker_id": "SPEAKER_01",
+          "text": "A költségkeretet péntekig jóváhagyatom."
+        },
+        {
+          "start": 18.96,
+          "end": 22.76,
+          "speaker_id": "SPEAKER_00",
+          "text": "Ez bizalmas információ, csak a mi csapatunk láthatja."
+        },
+        {
+          "start": 23.38,
+          "end": 24.98,
+          "speaker_id": "SPEAKER_01",
+          "text": "Rendben, köszönöm."
+        }
+      ],
+      "speaker_names": {}
+    }
+  ],
+  "people": [
+    {
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "id": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "name": "Kovács Péter",
+      "organization": "Fejlesztési osztály",
+      "position": "Backend fejlesztő",
+      "elected_position": null,
+      "external_person_id": null,
+      "created_at": "2026-10-20T08:00:00Z",
+      "samples": [
+        {
+          "sample_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "filename": "kovacs_peter_minta1.wav",
+          "duration_seconds": 12.4,
+          "created_at": "2026-10-20T08:05:00Z"
+        },
+        {
+          "sample_id": "1a2b3c4d5e6f708192a3b4c5d6e7f801",
+          "filename": "kovacs_peter_minta2.wav",
+          "duration_seconds": 9.8,
+          "created_at": "2026-10-21T09:12:00Z"
+        }
+      ]
+    },
+    {
+      "owner_id": "3f6c1a2e-8b4d-4c1e-9a7f-2d5b6e8c9a01",
+      "id": "b2c3d4e5f60718293a4b5c6d7e8f90a1",
+      "name": "Szabó Éva",
+      "organization": "Minőségbiztosítás",
+      "position": "Tesztelő",
+      "elected_position": null,
+      "external_person_id": null,
+      "created_at": "2026-10-22T10:30:00Z",
+      "samples": []
+    },
+    {
+      "owner_id": "8d2e4f6a-1b3c-4d5e-8f7a-9b0c1d2e3f40",
+      "id": "c3d4e5f60718293a4b5c6d7e8f90a1b2",
+      "name": "Nagy Gábor",
+      "organization": "Beszerzés",
+      "position": "Csoportvezető",
+      "elected_position": null,
+      "external_person_id": null,
+      "created_at": "2026-10-25T07:45:00Z",
+      "samples": []
+    }
+  ]
+}

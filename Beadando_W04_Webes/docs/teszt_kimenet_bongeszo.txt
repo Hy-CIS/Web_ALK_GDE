@@ -1,0 +1,248 @@
+W04 böngészős tesztek kimenete (Python Playwright 1.63.0, Chromium 153)
+Futtatva: 2026.11.18 00:29, a tároló gyökeréből. Háttér: fejlesztői teszt-API (mock), NEM valódi AI-kimenet.
+Tartalom: 1. after_screenshots.py  2. e2e_fo.py  3. e2e_hibaagak.py  4. regresszio.py  5. run_html_test.py  6. baseline_screenshots.py (eredeti kliens)
+
+====================================================================
+1. python3 devtools/after_screenshots.py
+====================================================================
+Futás ideje: 2026-11-18T00:28:05
+Kliens: MeetingNotes_HTML5
+Szerverek indítása (fejlesztői teszt-API, NEM valódi AI):
+Fejlesztői teszt-API (mock, NEM valódi AI): http://localhost:5200
+Kliens: http://localhost:5500/   (naplók: devtools/mock-api/.run/)
+Leállítás: devtools/mock-api/stop-dev.sh
+Mock alaphelyzet: HTTP 200
+Böngésző: Chromium 153.0.8010.12
+
+[01] Áttekintés az új menüponttal
+PASS az oldalsávban megjelent az 'Összehasonlítás' menüpont  [['Áttekintés', 'Új megbeszélés', 'Átiratok és összesítők', 'Összehasonlítás', 'Beszélőprofilok', 'Rendszerállapot']]
+  kép: 01_menu_uj_menuponttal.png
+
+[02] Az új nézet összehasonlítás előtt
+PASS a választóban csak a saját 6 megbeszélés van (+ üres elem)  [7 elem]
+PASS választó felirata: a lista naiv UTC ideje (09:41:12.x) budapesti időben  [Projektindító megbeszélés · 2026.11.03 10:41]
+PASS a morzsamenü: Összehasonlítás
+PASS eredmény még nincs
+  kép: 02_osszehasonlitas_ures.png
+
+[03] T1: azonos átiratok (a vs b)
+PASS T1: 'A két szöveg azonos, nincs eltérés.' és 0 kiemelés  [A két szöveg azonos, nincs eltérés. / kiemelés: 0]
+PASS T1: mindkét oszlop címe látszik
+PASS T1: időpontok a fejlécben (started_at eltolás nélkül, feltöltés helyi időben)  [Időpont: 2026.11.03 09:00 · Feltöltve: 2026.11.03 10:41]
+  kép: 03_teszt1_azonos.png
+
+[04] T2: eltérő átiratok (a vs c)
+PASS T2: összesítő számok és kiemelések mindkét oldalon  [80 új szó, 61 törölt szó, 10 módosult sor / A törölt: 16, B új: 17]
+PASS T2: a törölt szakaszok <del>, az új szakaszok <ins> elemek
+  kép: 04_teszt2_eltero.png
+
+[05] T2: összesítő mód (a vs c)
+PASS összesítő mód kiválasztva, nyers Markdown szöveg összevetése  [71 új szó, 72 törölt szó, 16 módosult sor]
+  kép: 05_teszt2_osszesito.png
+
+[10] 'Csak eltérések' szűrő (a vs c, átirat)
+PASS csak eltérések: nincs azonos sor, elrejtett sorok jelölve  [összes sor: 10, látható: 9, rejtett blokk: 1]
+  kép: 10_csak_elteresek.png
+
+[06] T3: HTML-nek látszó tartalom (a vs d)
+PASS T3: a <script>/<img> szöveg betű szerint látszik, nem lett belőle elem  [1 | [00:00] SPEAKER_00: Ma a beviteli mezők biztonságát teszteljük, ezért szó szerint felolvasok néhány veszélyes mintát. | 2 | [00:07] SPEAKER_01: Rendben, kez]
+PASS T3: a HTML-nek látszó cím a választóban és az oszlopfejlécben betű szerint látszik  [fejléc: Biztonsági teszt <img src=x onerror=alert(1)> / választó: Biztonsági teszt <img src=x onerror=alert(1)> · 2026.11.12 15:02]
+PASS T3: nem nyílt párbeszédablak (alert)  [[]]
+  kép: 06_teszt3_xss.png
+
+[07] H1: feldolgozás alatt álló megbeszélés (a vs e)
+PASS H1: kulturált üzenet a B oldalon, a státusz 'Feldolgozás'  [Az összehasonlításhoz mindkét oldalon kész átirat szükséges. B: Az átirat még feldolgozás alatt áll. Próbáld újra néhány perc múlva.]
+PASS H1: az A oldal jelölés nélkül olvasható marad
+  kép: 07_hiba_feldolgozas_alatt.png
+
+[H5] sikertelen feldolgozás (a vs f), kép nélkül
+PASS H5: 'A feldolgozás hibával leállt' üzenet a B oldalon  [A feldolgozás hibával leállt, ezért az átirat nem érhető el.]
+
+[08] H2: ugyanaz a megbeszélés mindkét oldalon
+PASS H2: figyelmeztetés, nincs eredmény és nincs API-kérés  [Ugyanazt a megbeszélést választottad mindkét oldalon. Válassz két különböző megbeszélést.]
+  kép: 08_hiba_ugyanaz_ketszer.png
+
+[13] H4: A felhasználó kéri B felhasználó megbeszélését
+  GET /api/auth/me -> 200 '{"authenticated":true,"client":"Teszt Anna","email":"teszt.a@example.com"}'
+  GET /api/meetings/c990c931d9d20e760c18a40262facd5b/transcript -> 404 '{"error":"Nincs ilyen saját feldolgozás."}'
+  GET /api/meetings/c990c931d9d20e760c18a40262facd5b -> 404 '{"error":"Nincs ilyen saját feldolgozás."}'
+  GET /api/meetings/7894f5b751eb78dc3e44390cc2eebb24/transcript -> 200 '[00:00] SPEAKER_00: Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a projektindító megb'
+PASS H4: idegen átirat 404 'Nincs ilyen saját feldolgozás.'
+PASS H4: idegen státusz is 404
+PASS H4 (kontroll): saját átirat 200
+PASS H4: a felületen kulturált hibaüzenet  [A megbeszélés állapota: nem található, vagy nem a te fiókodhoz tartozik.]
+  kép: 13_jogosultsag_404.png
+
+[11] Mobil nézet (390x844)
+PASS mobil: a két oszlop egymás alatt (1 rácsoszlop)  [364px]
+PASS mobil: B oszlop az A alatt  [A: 915px, B: 1708px]
+  kép: 11_mobil.png
+
+[09] H3: a MeetingNotesAPI nem érhető el
+  mock API leállítva (PID 5342)
+PASS H3: hálózati hibaüzenet a nézetben, a felület használható marad  [A megbeszélés állapota: nem sikerült kapcsolódni az API-hoz. Ellenőrizd a hálózatot, vagy próbáld újra később.]
+PASS H3: státusz hiányában a fejlécben csak a lista szerinti feltöltési idő látszik  [Feltöltve: 2026.11.03 10:41]
+  kép: 09_hiba_api_nem_elerheto.png
+PASS nem volt JavaScript-kivétel (pageerror)  [[]]
+PASS nem nyílt párbeszédablak  [[]]
+
+[12] tests/compare.test.html (file://)
+  Mind a 11 teszt sikeres.
+   - OK A modulok betöltődtek (window.Diff, window.OmegaCompare)
+   - OK 1. Azonos szövegeknél nincs hamis eltérés
+   - OK CRLF/LF és sorvégi szóközök: azonos
+   - OK 2. Eltérő szövegeknél a változás kiemelt 2 új szó, 2 törölt szó, 1 módosult sor
+   - OK Magyar ékezetek (ő, ű) megmaradnak
+   - OK classifyAvailability esetek
+   - OK 3. HTML-nek látszó tartalom: csak szövegcsomópontok és span/del/ins elemek A szöveg betű szerint megjelent, elemként nem értelmeződött.
+   - OK Akadálymentes jelölés: törölt szakasz <del>, új szakasz <ins> elemben <del>: november, <ins>: december
+   - OK Időpont: a started_at helyi idő eltolás nélkül, a lista ideje UTC-ből helyi időre lista: 2026-11-03T09:41:12.1234567 (UTC) -> 2026.11.03 10:41 (a böngésző időzónájában)
+   - OK renderLines "Csak eltérések" módban elrejti az azonos sorokat
+   - OK Nem futott alert() (nincs kódvégrehajtás)
+PASS böngészős tesztoldal: minden zöld  [11 sikeres, 0 hibás]
+  kép: 12_tesztoldal.png
+
+Szerverek leállítása:
+static leállítva (PID 5343).
+mock-api nem futott.
+
+ÖSSZESEN: 30 / 30 ellenőrzés sikeres
+
+====================================================================
+2. python3 devtools/e2e_fo.py
+====================================================================
+Fejlesztői teszt-API (mock, NEM valódi AI): http://localhost:5200
+Kliens: http://localhost:5500/   (naplók: devtools/mock-api/.run/)
+Leállítás: devtools/mock-api/stop-dev.sh
+Mock alaphelyzet: HTTP 200
+Böngésző: Chromium 153.0.8010.12, időzóna: Europe/Budapest
+Bejelentkezés előtti konzolsor (az eredeti kliens /auth/me 401-e, elvárt): ['Failed to load resource: the server responded with a status of 401 (Unauthorized)']
+PASS lista betöltve, Béla megbeszélése nincs benne  [7 elem]
+PASS breadcrumb: Összehasonlítás
+PASS választó felirata: a lista UTC ideje helyi időre váltva  [Projektindító megbeszélés · 2026.11.03 10:41]
+PASS T3 cím a választóban: betű szerint látszik  [Biztonsági teszt <img src=x onerror=alert(1)> · 2026.11.12 15:02]
+PASS T3 cím a választóban: nincs img elem
+PASS T1 azonos pár: nincs eltérés  [A két szöveg azonos, nincs eltérés.]
+PASS fejlécek címe
+PASS fejléc időpontjai: started_at eltolás nélkül, created_at_utc helyi időben  [Időpont: 2026.11.03 09:00 · Feltöltve: 2026.11.03 10:41]
+PASS sikeres eredmény: állapotsáv csak képernyőolvasónak
+PASS T2 eltérő pár: számok és kiemelés a megfelelő oldalon  [80 új szó, 61 törölt szó, 10 módosult sor]
+PASS T2 szemantikus jelölés: törölt = <del>, új = <ins>  [del: 16, ins: 17]
+PASS <ins> nincs aláhúzva, <del> áthúzott (a megjelenés változatlan)  [['none', 'line-through']]
+PASS Csak eltérések: nincs azonos sor  [látható sor: 9]
+PASS összesítő mód: nyers Markdown diff  [71 új szó, 72 törölt szó, 16 módosult sor]
+PASS T3 szöveg: nincs img/script elem, betű szerint látszik
+PASS T3 cím az oszlopfejlécben: betű szerint  [Biztonsági teszt <img src=x onerror=alert(1)>]
+PASS T3: az egész nézetben nincs img/script/iframe elem
+PASS T3 összesítő módban sincs elem
+PASS H1 feldolgozás alatt: üzenet az A oldalon, jelvény 'Feldolgozás'  [Az összehasonlításhoz mindkét oldalon kész átirat szükséges. A: Az átirat még feldolgozás alatt áll. Próbáld újra néhány perc múlva.]
+PASS H5 hibás feldolgozás (átirat)  [Az összehasonlításhoz mindkét oldalon kész átirat szükséges. B: A feldolgozás hibával leállt, ezért az átirat nem érhető el.]
+PASS H5 hibás feldolgozás (összesítő)  [A feldolgozás hibával leállt, ezért az összesítő nem érhető el.]
+PASS H2 azonos választás: figyelmeztetés már a választáskor
+PASS H2 azonos választás: nincs eredmény  [Ugyanazt a megbeszélést választottad mindkét oldalon. Válassz két különböző megbeszélést.]
+PASS csere gomb
+PASS gyors választásváltás: a legutolsó választás látszik  [Heti státuszegyeztetés]
+PASS billentyűzet: Tab az A választóról a csere gombra
+PASS <=920px: oszlopok egymás alatt  [672px]
+PASS H3 API leállítva: hálózati hibaüzenet  [A megbeszélés állapota: nem sikerült kapcsolódni az API-hoz. Ellenőrizd a hálózatot, vagy próbáld újra később.]
+PASS H3 lista frissítése API nélkül: hibaüzenet  [A megbeszéléslista: nem sikerült kapcsolódni az API-hoz. Ellenőrizd a hálózatot, vagy próbáld újra később.]
+PASS nincs konzolhiba (az API leállítása előtt)  [[]]
+Konzolhibák az API leállítása után (elvárt hálózati hibák): ['Failed to load resource: net::ERR_CONNECTION_REFUSED', 'Failed to load resource: net::ERR_CONNECTION_REFUSED', 'Failed to load resource: net::ERR_CONNECTION_REFUSED']
+PASS nem nyílt párbeszédablak (alert)  [[]]
+static leállítva (PID 5523).
+mock-api nem futott.
+ÖSSZESEN (e2e_fo): 31 / 31 ellenőrzés sikeres
+
+====================================================================
+3. python3 devtools/e2e_hibaagak.py
+====================================================================
+Fejlesztői teszt-API (mock, NEM valódi AI): http://localhost:5200
+Kliens: http://localhost:5500/   (naplók: devtools/mock-api/.run/)
+Leállítás: devtools/mock-api/stop-dev.sh
+Mock alaphelyzet: HTTP 200
+PASS betöltés közben az Összehasonlítás gomb tiltva
+PASS versenyhelyzet: a lassú régi válasz nem írja felül az újat  [Heti státuszegyeztetés]
+PASS 404: idegen megbeszélés  [A megbeszélés állapota: nem található, vagy nem a te fiókodhoz tartozik.]
+PASS 503 kezelése: üzenet és felugró értesítés  [Az átirat: a feldolgozó szolgáltatás átmenetileg nem érhető el (503). Próbáld újra később.]
+PASS 504 kezelése: üzenet és felugró értesítés  [Az átirat: a szerver nem válaszolt időben (504). Próbáld újra később.]
+PASS szöveg 404 kész státusz mellett: kulturált üzenet  [Az átirat jelenleg nem érhető el (lehet, hogy éppen frissül). Próbáld újra később.]
+PASS 401: bejelentkező ablak, az összehasonlítás és a lista törölve  [1 elem a választóban]
+PASS a bejelentkező ablak mögött továbbra is az Összehasonlítás nézet aktív
+PASS újrabejelentkezés után a választók menükattintás nélkül feltöltődnek  [A: 7, B: 7]
+PASS újrabejelentkezés után az összehasonlítás azonnal használható
+PASS másik felhasználó csak a sajátját látja, és figyelmeztetést kap (<2 megbeszélés)  [Az összehasonlításhoz legalább két saját megbeszélés szükséges. Tölts fel még egy hangfelvételt az Új megbeszélés menüpontban.]
+PASS nincs JavaScript-kivétel és párbeszédablak  [[][]]
+static leállítva (PID 5668).
+mock-api leállítva (PID 5667).
+ÖSSZESEN (e2e_hibaagak): 12 / 12 ellenőrzés sikeres
+
+====================================================================
+4. python3 devtools/regresszio.py
+====================================================================
+Fejlesztői teszt-API (mock, NEM valódi AI): http://localhost:5200
+Kliens: http://localhost:5500/   (naplók: devtools/mock-api/.run/)
+Leállítás: devtools/mock-api/stop-dev.sh
+Mock alaphelyzet: HTTP 200
+PASS bejelentkező képernyő megjelenik
+PASS bejelentkezés: a fejlécben a felhasználó e-mail-címe
+PASS verziójelölés (RELEASE)  [HTML v1.7.4-rc2-single-key-ui3-w04-2]
+PASS Áttekintés: a saját megbeszélések listája  [6 sor]
+PASS Áttekintés: a HTML-nek látszó cím a meglévő listában is szövegként látszik
+PASS oldalsáv: az öt eredeti menüpont és az új Összehasonlítás  [['Áttekintés', 'Új megbeszélés', 'Átiratok és összesítők', 'Összehasonlítás', 'Beszélőprofilok', 'Rendszerállapot']]
+  nézet: dashboard (Áttekintés)
+  nézet: new (Új megbeszélés)
+  nézet: results (Átiratok és összesítők)
+  nézet: compare (Összehasonlítás)
+  nézet: people (Beszélőprofilok)
+  nézet: system (Rendszerállapot)
+PASS Átiratok és összesítők: a megbeszélés átirata megnyílik
+PASS Átiratok és összesítők: az összesítő formázva (címsorok)
+PASS Beszélőprofilok nézet betöltődik
+PASS Rendszerállapot: OmegaAI elérhető
+PASS nincs konzolhiba, sikertelen kérés vagy váratlan HTTP-hiba  [elvárt pre-login 401: 1 db; egyéb: []]
+PASS nem nyílt párbeszédablak  [[]]
+static leállítva (PID 5837).
+mock-api leállítva (PID 5836).
+ÖSSZESEN (regresszio): 12 / 12 ellenőrzés sikeres
+
+====================================================================
+5. python3 devtools/run_html_test.py
+====================================================================
+OK · W04 böngészős teszt
+Mind a 11 teszt sikeres.
+ - OK A modulok betöltődtek (window.Diff, window.OmegaCompare)
+ - OK 1. Azonos szövegeknél nincs hamis eltérés
+ - OK CRLF/LF és sorvégi szóközök: azonos
+ - OK 2. Eltérő szövegeknél a változás kiemelt | 2 új szó, 2 törölt szó, 1 módosult sor
+ - OK Magyar ékezetek (ő, ű) megmaradnak
+ - OK classifyAvailability esetek
+ - OK 3. HTML-nek látszó tartalom: csak szövegcsomópontok és span/del/ins elemek | A szöveg betű szerint megjelent, elemként nem értelmeződött.
+ - OK Akadálymentes jelölés: törölt szakasz <del>, új szakasz <ins> elemben | <del>: november, <ins>: december
+ - OK Időpont: a started_at helyi idő eltolás nélkül, a lista ideje UTC-ből helyi időre | lista: 2026-11-03T09:41:12.1234567 (UTC) -> 2026.11.03 10:41 (a böngésző időzónájában)
+ - OK renderLines "Csak eltérések" módban elrejti az azonos sorokat
+ - OK Nem futott alert() (nincs kódvégrehajtás)
+Konzolhibák: [] Párbeszédablakok: []
+
+====================================================================
+6. python3 devtools/baseline_screenshots.py
+====================================================================
+Eredeti kliens: commit 746adb8
+Fejlesztői teszt-API (mock, NEM valódi AI): http://localhost:5200
+Kliens: http://localhost:5500/   (naplók: devtools/mock-api/.run/)
+Leállítás: devtools/mock-api/stop-dev.sh
+Mock alaphelyzet: HTTP 200
+Oldalsáv menüpontjai: ['Áttekintés', 'Új megbeszélés', 'Átiratok és összesítők', 'Beszélőprofilok', 'Rendszerállapot']
+Nézet bejárva: dashboard (Áttekintés)
+Nézet bejárva: new (Új megbeszélés)
+Nézet bejárva: results (Átiratok és összesítők)
+Nézet bejárva: people (Beszélőprofilok)
+Nézet bejárva: system (Rendszerállapot)
+Átirat eleje: [00:00] SPEAKER_00: Jó reggelt mindenkinek, köszönöm, hogy eljöttetek a projekti
+Összesítő címsorai: ['MEGBESZÉLÉS ÖSSZEFOGLALÓ', 'ÖSSZEFOGLALÓ', 'RÉSZTVEVŐK / EMLÍTETT SZEMÉLYEK', 'FŐ TÉMÁK']
+Asztali munkamenet: elvárt pre-login /api/auth/me 401: 1 db; egyéb hiba: 0
+Mobil menü megnyitva, képernyőkép kész.
+Mobil munkamenet: elvárt pre-login /api/auth/me 401: 1 db; egyéb hiba: 0
+
+Rendben: nincs konzolhiba és sikertelen kérés. Képek: docs/screenshots/elotte
+static leállítva (PID 4841).
+mock-api leállítva (PID 4840).

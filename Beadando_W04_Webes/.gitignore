@@ -1,0 +1,39 @@
+# Titkok és helyi szerveradatok: soha nem kerülhetnek a tárolóba
+private/
+publish/
+*.secrets.json
+.env
+.env.*
+
+# .NET / Visual Studio build-kimenet
+bin/
+obj/
+.vs/
+
+# Node, Python
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Naplók, adatbázisok
+*.log
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+
+# Hangfelvételek (tesztfelvétel se kerüljön a tárolóba)
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.flac
+*.aac
+*.webm
+
+# Fejlesztői szerverek futási adatai és ideiglenes képernyőkép-mappák
+devtools/mock-api/.run/
+screenshots_tmp/
+docs/screenshots/tmp/
+tmp/
